@@ -1,4 +1,3 @@
-<h1> Installing OS </h1>
 
 Choose one of these methods to install OS:
 - [Quick Install using shell script](#install-raspberrypi-os-using-shell-script)
@@ -6,7 +5,7 @@ Choose one of these methods to install OS:
 
 
 ---
-### Requirements
+**Requirements**
 
 1. [Raspberry Pi Imager](https://downloads.raspberrypi.org/imager/)
 2. [Raspberry Pi OS Lite (64-bit)](https://downloads.raspberrypi.org/raspios_lite_arm64/images/raspios_lite_arm64-2022-09-26/2022-09-22-raspios-bullseye-arm64-lite.img.xz)
