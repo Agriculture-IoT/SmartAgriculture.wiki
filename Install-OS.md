@@ -1,4 +1,4 @@
-# Installing OS
+<h1> Installing OS </h1>
 
 Choose one of these methods to install OS:
 - [Quick Install using shell script](#install-raspberrypi-os-using-shell-script)
