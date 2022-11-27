@@ -31,6 +31,54 @@ Choose one of these methods to install OS:
    ```bash
    sudo bash installOS.sh
    ```
+   <details>
+   <summary>installOS.sh output</summary>
+   
+   ```
+   [sudo] password for CURRENTUSER: 
+
+   ##############################################
+      Removing all partitions on the SD card
+   ##############################################
+
+   sudo dd if=/dev/zero of=${SD_CARD} bs=512 count=1 conv=notrunc
+   1+0 records in
+   1+0 records out
+   512 bytes copied, 0.00835881 s, 61.3 kB/s
+
+   ##############################################
+      Installing OS using rpi-imager
+   ##############################################
+
+   sudo rpi-imager --cli --disable-verify ${OS_IMAGE_FILE} ${SD_CARD}
+   Writing: [-------------------->] 100 %  
+   Write successful.                         
+
+   ##############################################
+      Remounting the Boot partition
+   ##############################################
+
+   sudo mount ${SD_CARD}1 ${SD_BOOT_PATH} -o rw,nosuid,nodev,relatime,uid=${UID},gid=${GID}
+
+   ##############################################
+      Updating the /boot/cmdline.txt file
+   ##############################################
+
+   cat >${SD_BOOT_PATH}/cmdline.txt<<CMDOF
+   console=serial0,115200 console=tty1 root=/dev/mmcblk0p2 rootfstype=ext4 fsck.repair=yes rootwait quiet init=/usr/lib/raspberrypi-sys-mods/firstboot systemd.run=/boot/firstrun.sh systemd.run_success_action=reboot systemd.unit=kernel-command-line.target
+   CMDOF
+
+   ##############################################
+      Updating /boot/firstrun.sh script
+   ##############################################
+
+
+   ##############################################
+   Raspberry Pi OS installed! Unmount the SD card
+   ##############################################
+
+   ```
+   </details>
 
 ---
 ## **Step-by-step guide to install RaspberryPi OS using command line**
